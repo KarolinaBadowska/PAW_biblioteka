@@ -226,3 +226,11 @@ img {
 .book-card .button-link {
     margin-top: auto;
 }
+
+.available {
+    border-left: 6px solid green;
+}
+
+.unavailable {
+    border-left: 6px solid darkred;
+}
