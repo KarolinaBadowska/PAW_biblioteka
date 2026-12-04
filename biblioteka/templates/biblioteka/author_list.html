@@ -1,0 +1,52 @@
+{% extends "biblioteka/base.html" %}
+
+
+{% block title %}
+    Autorzy — Biblioteka
+{% endblock %}
+
+
+{% block content %}
+
+    <section>
+        <h2>Autorzy</h2>
+
+        <a class="button-link" href="{% url 'author_add' %}" style="width: 100%; box-sizing: border-box; text-align: center; margin-bottom: 1rem;">Dodaj autora</a>
+
+        <div class="author-list">
+
+            {% for author in authors %}
+
+                <article class="author-card">
+
+                    <h3>
+                        {{ author.first_name }}
+                        {{ author.last_name }}
+                    </h3>
+
+                    <p>
+                        Liczba książek:
+                        {{ author.books.count }}
+                    </p>
+
+                    <a
+                        class="button-link"
+                        href="{% url 'author_detail' author.id %}"
+                    >
+                        Szczegóły
+                    </a>
+
+                </article>
+
+            {% empty %}
+
+                <p>
+                    Brak autorów do wyświetlenia.
+                </p>
+
+            {% endfor %}
+
+        </div>
+    </section>
+
+{% endblock %}
