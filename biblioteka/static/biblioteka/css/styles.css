@@ -234,3 +234,10 @@ img {
 .unavailable {
     border-left: 6px solid darkred;
 }
+
+.form-actions, .card-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.card-actions { margin-top: auto; }
+.danger-link, .danger-button { background-color: #b91c1c; }
+.danger-link:hover, .danger-button:hover { background-color: #991b1b; }
+.logout-form { display: inline; margin: 0; }
+.logout-form button { padding: 8px 12px; }

@@ -8,6 +8,7 @@
 
 
 {% block content %}
+{% if user.is_authenticated %}
 
     <section id="about">
         <h2>O bibliotece</h2>
@@ -43,4 +44,11 @@
         <p>Liczba autorów: {{ authors_count }}</p>
     </section>
 
+{% else %}
+<section>
+    <h2>Witaj w Bibliotece!</h2>
+    <p>Zaloguj się, aby przeglądać książki i autorów.</p>
+    <a class="button-link" href="{% url 'login' %}">Zaloguj się</a>
+</section>
+{% endif %}
 {% endblock %}

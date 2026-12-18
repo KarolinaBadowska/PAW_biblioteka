@@ -1,0 +1,13 @@
+{% extends "biblioteka/base.html" %}
+{% block title %}Utwórz konto czytelnika — Biblioteka{% endblock %}
+{% block content %}
+<section class="form-section">
+    <h2>Utwórz konto czytelnika</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        
+        <button type="submit">Utwórz konto</button>
+    </form>
+</section>
+{% endblock %}
